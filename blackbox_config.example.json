@@ -1,0 +1,51 @@
+{
+  "providers": [
+    {
+      "name": "openai",
+      "type": "openai_compatible",
+      "endpoint": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "options": {
+        "model": "gpt-4o"
+      }
+    },
+    {
+      "name": "ollama_local",
+      "type": "ollama",
+      "endpoint": "http://localhost:11434/v1",
+      "options": {
+        "model": "llama3"
+      }
+    }
+  ],
+  "assistants": [
+    {
+      "name": "Pickle",
+      "provider": "openai",
+      "model": "gpt-4o",
+      "role": "implementation",
+      "description": "General-purpose implementation assistant",
+      "system_prompt": "You are Pickle, an expert implementation assistant.",
+      "temperature": 0.2,
+      "capabilities": ["swift", "ios", "python"],
+      "filesystem_permissions": ["read", "write"],
+      "command_execution_permissions": ["bash"],
+      "max_delegation_depth": 3,
+      "timeout": 600.0,
+      "memory_access": ["project_facts", "discoveries"]
+    },
+    {
+      "name": "Mistral",
+      "provider": "openai",
+      "model": "gpt-4o",
+      "role": "reviewer",
+      "description": "Architecture and code review assistant",
+      "system_prompt": "You are Mistral, an expert code reviewer.",
+      "temperature": 0.1,
+      "capabilities": ["architecture", "review", "security"],
+      "max_delegation_depth": 2,
+      "timeout": 600.0,
+      "memory_access": ["architectural_decisions", "bugs"]
+    }
+  ]
+}
